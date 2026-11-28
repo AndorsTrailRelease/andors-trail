@@ -161,6 +161,7 @@ def main():
     checked = 0
     changed = 0
     skipped = 0
+    changed_elements = []
 
     for file in files:
         project_path = f"{PROJECT_DIR}/{file.name}"
@@ -228,6 +229,7 @@ def main():
                 continue
 
             changed += 1
+            changed_elements.append((file.name, element_id))
             date = datetime.fromtimestamp(timestamp).astimezone()
 
             print(f"\n{'=' * 70}")
@@ -247,6 +249,13 @@ def main():
             )
             print("".join(diff), end="")
 
+    print(f"\n{'=' * 70}")
+    print(f"Liste der geänderten JSON-Elemente ({len(changed_elements)}):")
+    print("-" * 70)
+
+    for filename, element_id in sorted(changed_elements):
+        print(f"{filename}   {element_id}")
+        
     print(f"\n{'=' * 70}")
     print(f"JSON-Dateien:        {len(files)}")
     print(f"Geprüfte Elemente:   {checked}")

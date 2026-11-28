@@ -85,6 +85,7 @@ def main():
 
     current_commit = history[0][1]
     changed = 0
+    changed_maps = []
 
     for file in files:
         project_path = f"{PROJECT_DIR}/{file.name}"
@@ -111,6 +112,7 @@ def main():
             continue
 
         changed += 1
+        changed_maps.append(file.name)
         date = datetime.fromtimestamp(timestamp).astimezone()
 
         print(f"\n{'=' * 70}")
@@ -128,8 +130,15 @@ def main():
         )
         print("".join(diff), end="")
 
+    print(f"\n{'=' * 70}")
+    print(f"Liste der geänderten Maps ({len(changed_maps)}):")
+    print("-" * 70)
+
+    for map_name in changed_maps:
+        print(map_name)
+
     print(f"\nFertig. {len(files)} Dateien geprüft, "
-          f"{changed} mit Änderungen.")
+          f"{changed} mit Änderungen.")          
 
 
 if __name__ == "__main__":
