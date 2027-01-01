@@ -360,6 +360,9 @@ public final class ItemController {
 	public static int getBuyingPrice(Player player, ItemType itemType, DropList shopDropList) {
 		int buyingPrice = getBuyingPrice(player, itemType);
 		Integer markupPercent = shopDropList == null ? null : shopDropList.getMarketCostMarkupPercent(itemType.id);
+		return applyMarketCostMarkup(buyingPrice, markupPercent);
+	}
+	static int applyMarketCostMarkup(int buyingPrice, Integer markupPercent) {
 		if (markupPercent == null || markupPercent == 0 || buyingPrice <= 0) return buyingPrice;
 
 		long markedUpPrice = (long) buyingPrice * (100L + markupPercent) / 100L;
