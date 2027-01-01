@@ -120,7 +120,7 @@ public final class BulkSelectionInterface extends AndorsTrailBaseActivity implem
 			pricePerUnit = params.getInt("pricePerUnit");
 			actionTextResourceID = R.string.shop_buy;
 		} else if (interfaceType == BulkInterfaceType.sell) {
-			pricePerUnit = ItemController.getSellingPrice(world.model.player, itemType);
+			pricePerUnit = params.getInt("pricePerUnit");
 			actionTextResourceID = R.string.shop_sell;
 		} else if (interfaceType == BulkInterfaceType.drop) {
 			pricePerUnit = 0;

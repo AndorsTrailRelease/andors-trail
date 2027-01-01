@@ -94,6 +94,12 @@ public final class ShopItemContainerAdapter extends ArrayAdapter<ItemEntry> {
 		void onItemInfoClicked(int position, ItemType itemType);
 	}
 
+	/**
+	 * Reapplies the selected shop sort. Buy-price sorting uses each item's actual
+	 * shop price, including the player's Barter adjustment and this shop's droplist
+	 * markup, and orders the most expensive items first. In selling mode, and for
+	 * other sort selections, sorting is delegated to the standard item-container sorter.
+	 */
 	public void reloadShownSort(int selection, ItemContainer container, Player p){
 		if (selection == 2 && !isSelling) {
 			Collections.sort(container.items, new Comparator<ItemEntry>() {

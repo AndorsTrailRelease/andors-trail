@@ -49,7 +49,8 @@ public final class ShopActivity_Sell extends ShopActivityFragment {
 	}
 
 	private void showSellingInterface(ItemType itemType) {
-		Intent intent = Dialogs.getIntentForBulkSellingInterface(getActivity(), itemType.id, player.inventory.getItemQuantity(itemType.id));
+		int price = ItemController.getSellingPrice(player, itemType);
+		Intent intent = Dialogs.getIntentForBulkSellingInterface(getActivity(), itemType.id, player.inventory.getItemQuantity(itemType.id), price);
 		startActivityForResult(intent, INTENTREQUEST_BULKSELECT);
 	}
 
